@@ -26,7 +26,7 @@
 ;; As you can see I mostly live inside Emacs, which apart from being a
 ;; magnificent editor, I also use as my window manager, my news reader,
 ;; my shell, my e-mail client, my calendar/planner, my web browser
-;; (combined with Firefox) and as an interface to many non-Emacs-native
+;; (combined with Brave) and as an interface to many non-Emacs-native
 ;; utilities like Git or Ripgrep.
 
 ;;; Code:
@@ -1513,9 +1513,6 @@ If no universal argument is passed, assume only one output"
 ;;; Web browsing
 (use-package eww
   :ensure nil
-  :config
-  (setq browse-url-handlers
-        '(("." . browse-url-firefox)))
   :custom
   (eww-use-external-browser-for-content-type
    "\\`\\(video/\\|audio/\\|application/ogg\\|application/pdf\\)"))
@@ -1601,14 +1598,14 @@ When called interactively, toggle. Otherwise set to VALUE."
              (not my/exwm--do-not-mass-kill))
           (kill-buffer)))))
 
-  (defun my/exwm--format-window-title-firefox (title &optional length)
-    "Removes noise from and trims Firefox window titles.
+  (defun my/exwm--format-window-title-brave-browser (title &optional length)
+    "Removes noise from and trims Brave window titles.
 Assumes the Add URL to Window Title extension is enabled and
 configured to use @ (at symbol) as separator."
     (let* ((length (or length 65))
-           (title (concat "F# " (replace-regexp-in-string " [-—] Mozilla Firefox$" "" title)))
+           (title (concat "F# " (replace-regexp-in-string " [-—] Brave$" "" title)))
            (title-and-hostname (split-string title "@" nil " "))
-           (hostname (substring (car (last title-and-hostname)) 0 -1))
+           (hostname (substring (car (last title-and-hostname)) 0 nil))
            (page-title (string-join (reverse (nthcdr 1 (reverse title-and-hostname))) " "))
            (short-title (reverse (string-truncate-left (reverse page-title) length))))
       (if (length> title-and-hostname 1)
@@ -1680,7 +1677,7 @@ configured to use @ (at symbol) as separator."
           ([?\s-t] .
            (lambda ()
              (interactive)
-             (start-process "" nil "/usr/bin/firefox")))
+             (start-process "" nil "/usr/bin/brave")))
           ([?\s-p]
            . my/exwm-toggle-or-set-buffer-protection)
           ([?\s-u]
@@ -1760,15 +1757,12 @@ and adapted to use simulations keys to have a common yank keystroke."
             (lambda ()
               (setq-local default-directory (expand-file-name "~/"))
               (when (and exwm-class-name
-                         (string= (downcase exwm-class-name) "firefox"))
+                         (string= (downcase exwm-class-name) "brave-browser"))
                 (exwm-input-set-local-simulation-keys
                  (append
                   exwm-input-simulation-keys
-                  '(([?\C-s] . [?\C-f]) ; Swiper!
+                  '(([?\C-s] . [?\C-f]) ; Consult-line-ish
                     ([?\C-g] . [escape])
-                    ([?\C-m] . [f6]); focus/unfocus address bar
-                    ([?\C-i] . [f3]); next link in quick find
-                    ([?\C-b] . [S-f3]); previous link in quick find
                     ([?\C-t] . nil))))))) ; Prevent accidental tab ; creation
 
   (add-hook 'exwm-init-hook
@@ -1925,28 +1919,7 @@ and adapted to use simulations keys to have a common yank keystroke."
 (use-package org
   :ensure nil
   :bind
-  (("C-c o c" . org-capture)
-   ("C-c o s" . org-store-link))
-  :config
-  ;; Inspired by: https://elmord.org/blog/?entry=20180214-exwm-org-capture
-  (defun my/exwm-get-firefox-url ()
-    "Use EXWM to copy and extract the URL in the address bar"
-    (exwm-input--fake-key ?\C-l)
-    (sleep-for 0.05)
-    (exwm-input--fake-key ?\C-c)
-    (sleep-for 0.05)
-    (gui-backend-get-selection 'CLIPBOARD 'STRING))
-
-  (defun my/exwm-org-store-link ()
-    "Attempt to store an Org link in Firefox windows"
-    (when (and (equal major-mode 'exwm-mode)
-               (member exwm-class-name '("firefox")))
-      (org-store-link-props
-       :type "http"
-       :link (my/exwm-get-firefox-url)
-       :description (replace-regexp-in-string " [-—] Mozilla Firefox$" "" exwm-title))))
-
-  (org-link-set-parameters "firefox" :store 'my/exwm-org-store-link)
+  (("C-c o c" . org-capture))
   :custom
   (org-display-custom-times t)
   (org-time-stamp-custom-formats '("<%a %B %e %Y>" . "<%a %B %e %Y %H:%M>"))

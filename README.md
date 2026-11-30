@@ -8,7 +8,7 @@ privacy reasons.
 As you can see I mostly live inside Emacs, which apart from being a
 magnificent editor, I also use as my window manager, my news reader,
 my shell, my e-mail client, my calendar/planner, my web browser
-(combined with Firefox) and as an interface to many non-Emacs-native
+(combined with Brave) and as an interface to many non-Emacs-native
 utilities like Git or Ripgrep.
 
 Most of the keybindings declared by this configuration are aimed to be
