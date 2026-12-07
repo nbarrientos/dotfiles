@@ -30,6 +30,7 @@ exec podman run --rm -i \
   -v "$target:$target" \
   -v "$HOME/.config/opencode:/root/.config/opencode" \
   -v "$HOME/.local/share/opencode:/root/.local/share/opencode" \
+  -v "$HOME/.gitconfig:/root/.gitconfig" \
   -w "$target" \
   "ghcr.io/anomalyco/opencode:${OPENCODE_VERSION}" \
   acp "$@"
