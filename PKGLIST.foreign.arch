@@ -2,6 +2,7 @@ arduino
 cask
 claude-agent-acp
 claude-code
+clusterctl
 cyrus-sasl-xoauth2-git
 d-feet
 dragon-drop
@@ -10,6 +11,7 @@ helm-docs
 hunspell-fr
 kaitai-struct-compiler
 kstart
+kubelogin
 mimirtool-bin
 mu
 oama-bin

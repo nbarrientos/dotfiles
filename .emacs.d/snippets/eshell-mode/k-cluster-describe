@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: Clusterctl: describe a cluster
+# key: k-cluster-describe
+# --
+clusterctl describe --kubeconfig-context kops-capi --namespace $1 cluster $0
