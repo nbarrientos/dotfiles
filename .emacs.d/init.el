@@ -896,13 +896,19 @@ It just guesses as the filename for the spec is rather arbitrary."
       (agent-shell-anthropic-make-authentication :login t))
   (agent-shell-preferred-agent-config '(preselect . opencode))
   (agent-shell-viewport-dismiss-on-send t)
+  (agent-shell-opencode-acp-command
+   (list (expand-file-name "~/bin/opencode-acp-pod")))
   :config
   (setq agent-shell-opencode-environment
         (agent-shell-make-environment-variables
+         "OPENCODE_VERSION"
+         "2.4.4"
          "OPENCODE_DISABLE_FREE_MODELS"
-         1
+         "1"
          "EMACS_AI_GW_TOKEN"
          (lambda () (auth-source-pick-first-password :host "aigw.cern.ch"))
+         "OPENROUTER_API_KEY"
+         (lambda () (auth-source-pick-first-password :host "openrouter.ai"))
          "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_KAFKA"
          (lambda () (auth-source-pick-first-password :host "monit-grafana.cern.ch" :account "sa/kafka/self"))
          "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_MIG"
