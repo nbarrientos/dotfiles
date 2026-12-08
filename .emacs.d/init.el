@@ -898,6 +898,7 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-viewport-dismiss-on-send t)
   (agent-shell-opencode-acp-command
    (list (expand-file-name "~/bin/opencode-acp-pod")))
+  (agent-shell-show-cost-indicator t)
   :config
   (setq agent-shell-opencode-environment
         (agent-shell-make-environment-variables
