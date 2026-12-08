@@ -54,10 +54,8 @@
     }
   },
   "permissions": [
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git push *", "effect": "ask" },
     { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
-    { "action": "shell", "resource": "sudo *", "effect": "ask" }
   ],
   "update": "disable"
 }
