@@ -1068,13 +1068,13 @@ NEW-CONFIG must hold exactly one cluster and one
 context. GLOBAL-CONFIG defaults to ~/.kube/config
 
 NEW-CONFIG is optionally deleted.  The actual work is done by
-kubectl_add_magnum_config.py in ~/bin."
+kubectl_add_kubeconfig in ~/bin."
   (interactive
    (list (read-file-name "New Magnum kubeconfig: " "/tmp/" "/tmp/config"
                          t "config")
          (read-file-name "Global kubeconfig: " "~/.kube/" "~/.kube/config"
                          nil "config")))
-  (let ((script (expand-file-name "kubectl_add_magnum_config" "~/bin"))
+  (let ((script (expand-file-name "kubectl_add_kubeconfig" "~/bin"))
         (new (expand-file-name new-config))
         (global (expand-file-name (or global-config "~/.kube/config"))))
     (unless (file-regular-p new)
