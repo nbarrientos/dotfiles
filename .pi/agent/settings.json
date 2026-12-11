@@ -1,0 +1,12 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "cern-aigw",
+  "defaultModel": "glm-5.3-flash-int4",
+  "defaultTools": ["read", "bash", "edit", "write", "grep", "find", "ls"],
+  "quietStartup": true,
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 20000,
+    "keepRecentTokens": 15000
+  }
+}

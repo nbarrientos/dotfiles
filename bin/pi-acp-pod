@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${PI_VERSION:?PI_VERSION must be set}"
+: "${PI_ACP_VERSION:?PI_ACP_VERSION must be set}"
+
+target="$(realpath "${PWD}")"
+image="localhost/pi-acp:${PI_VERSION}-${PI_ACP_VERSION}"
+
+build_image() {
+  if podman image exists "$image"; then
+    return
+  fi
+
+  local build_dir
+  build_dir="$(mktemp -d)"
+  trap 'rm -rf "$build_dir"' EXIT
+
+  cat > "$build_dir/Containerfile" <<EOF
+FROM node:24-bookworm-slim
+
+RUN apt-get update \\
+  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \\
+  && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g --ignore-scripts \\
+  @earendil-works/pi-coding-agent@${PI_VERSION} \\
+  pi-acp@${PI_ACP_VERSION}
+
+WORKDIR /workspace
+ENTRYPOINT ["pi-acp"]
+EOF
+
+  # stdout belongs to the ACP JSON-RPC channel, so build output goes to stderr.
+  podman build -t "$image" -f "$build_dir/Containerfile" "$build_dir" >&2
+
+  rm -rf "$build_dir"
+  trap - EXIT
+}
+
+build_image
+
+if [ "${1:-}" = "--build-only" ]; then
+  exit 0
+fi
+
+env_vars=(
+  EMACS_AI_GW_TOKEN
+  OPENROUTER_API_KEY
+  EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_KAFKA
+  EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_MIG
+)
+
+podman_env_args=()
+for var in "${env_vars[@]}"; do
+  if [ -n "${!var:-}" ]; then
+    podman_env_args+=(-e "$var")
+  fi
+done
+
+agent_dir="$HOME/.pi/agent"
+if [ ! -d "$agent_dir" ]; then
+  echo "pi-acp-pod: $agent_dir not found (stow or symlink it first)" >&2
+  exit 1
+fi
+agent_dir="$(realpath "$agent_dir")"
+
+mkdir -p "$HOME/.local/share/pi/pi-acp"
+
+exec podman run --rm -i \
+  --cap-drop=ALL \
+  --security-opt=no-new-privileges:true \
+  --pids-limit=512 \
+  --memory=4g \
+  --cpus=4 \
+  --network app-bridge \
+  --entrypoint pi-acp \
+  "${podman_env_args[@]}" \
+  -e PI_SKIP_VERSION_CHECK=1 \
+  -e PI_ACP_ENABLE_EMBEDDED_CONTEXT=true \
+  -v "$target:$target" \
+  -v "$agent_dir:/root/.pi/agent" \
+  -v "$HOME/.local/share/pi/pi-acp:/root/.pi/pi-acp" \
+  -v "$HOME/.gitconfig:/root/.gitconfig" \
+  -w "$target" \
+  "$image" \
+  "$@"

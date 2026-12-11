@@ -894,12 +894,28 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-transcript-file-path-function nil)
   (agent-shell-anthropic-authentication
       (agent-shell-anthropic-make-authentication :login t))
-  (agent-shell-preferred-agent-config '(preselect . opencode))
+  (agent-shell-preferred-agent-config '(preselect . pi))
   (agent-shell-viewport-dismiss-on-send t)
   (agent-shell-opencode-acp-command
    (list (expand-file-name "~/bin/opencode-acp-pod")))
+  (agent-shell-pi-acp-command
+   (list (expand-file-name "~/bin/pi-acp-pod")))
   (agent-shell-show-cost-indicator t)
   :config
+  (setq agent-shell-pi-environment
+        (agent-shell-make-environment-variables
+         "PI_VERSION"
+         "1.9.1"
+         "PI_ACP_VERSION"
+         "0.0.36"
+         "EMACS_AI_GW_TOKEN"
+         (lambda () (auth-source-pick-first-password :host "aigw.cern.ch"))
+         "OPENROUTER_API_KEY"
+         (lambda () (auth-source-pick-first-password :host "openrouter.ai"))
+         "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_KAFKA"
+         (lambda () (auth-source-pick-first-password :host "monit-grafana.cern.ch" :account "sa/kafka/self"))
+         "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_MIG"
+         (lambda () (auth-source-pick-first-password :host "monit-grafana.cern.ch" :account "sa/mig/self"))))
   (setq agent-shell-opencode-environment
         (agent-shell-make-environment-variables
          "OPENCODE_VERSION"

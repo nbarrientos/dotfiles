@@ -59,3 +59,8 @@ flycheck_*.el
 /.emacs.d/snippets/mu4e-compose-mode/
 
 .config/opencode/service.json
+.pi/agent/auth.json
+.pi/agent/mcp-auth.json
+.pi/agent/models-store.json
+.pi/agent/mcp.log*
+.pi/agent/sessions/

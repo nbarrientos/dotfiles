@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "monit-grafana-kafka": {
+      "url": "http://systemd-mcp-grafana:5555/mcp",
+      "exposure": "direct",
+      "headers": {
+        "X-Grafana-URL": "https://monit-grafana.cern.ch",
+        "X-Grafana-Service-Account-Token": "${EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_KAFKA}"
+      }
+    },
+    "monit-grafana-mig": {
+      "url": "http://systemd-mcp-grafana:5555/mcp",
+      "exposure": "direct",
+      "headers": {
+        "X-Grafana-URL": "https://monit-grafana.cern.ch",
+        "X-Grafana-Service-Account-Token": "${EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_MIG}"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "cern-aigw": {
+      "name": "CERN AI Gateway",
+      "baseUrl": "https://aigw.cern.ch/v1",
+      "api": "openai-completions",
+      "apiKey": "${EMACS_AI_GW_TOKEN}",
+      "models": [
+        { "id": "qwen3.8-27b-fp16", "name": "Qwen 3.8 27B (fp16)" },
+        { "id": "hf-qwen3-32b-awq", "name": "Qwen3 32B (AWQ)" },
+        { "id": "gpt-oss-20b", "name": "GPT-OSS 20B" },
+        { "id": "glm-5.3-flash-int4", "name": "GLM 5.3 Flash (int4)" },
+        {
+          "id": "gemma-4-12b-it-qat-w4a16-ct",
+          "name": "Gemma 4 12B IT (QAT w4a16)"
+        }
+      ]
+    }
+  }
+}
