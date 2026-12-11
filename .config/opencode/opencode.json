@@ -35,7 +35,7 @@
     "servers": {
       "monit-grafana-kafka": {
         "type": "remote",
-        "url": "http://127.0.0.1:5555/mcp",
+        "url": "http://systemd-mcp-grafana:5555/mcp",
         "oauth": false,
         "headers": {
           "X-Grafana-URL": "https://monit-grafana.cern.ch",
@@ -44,7 +44,7 @@
       },
       "monit-grafana-mig": {
         "type": "remote",
-        "url": "http://127.0.0.1:5555/mcp",
+        "url": "http://systemd-mcp-grafana:5555/mcp",
         "oauth": false,
         "headers": {
           "X-Grafana-URL": "https://monit-grafana.cern.ch",
