@@ -7,35 +7,25 @@ set -euo pipefail
 target="$(realpath "${PWD}")"
 image="localhost/pi-acp:${PI_VERSION}-${PI_ACP_VERSION}"
 
+containerfile="$HOME/.dotfiles/podman/images/pi-acp/Containerfile"
+
 build_image() {
   if podman image exists "$image"; then
     return
   fi
 
-  local build_dir
-  build_dir="$(mktemp -d)"
-  trap 'rm -rf "$build_dir"' EXIT
-
-  cat > "$build_dir/Containerfile" <<EOF
-FROM node:24-bookworm-slim
-
-RUN apt-get update \\
-  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \\
-  && rm -rf /var/lib/apt/lists/*
-
-RUN npm install -g --ignore-scripts \\
-  @earendil-works/pi-coding-agent@${PI_VERSION} \\
-  pi-acp@${PI_ACP_VERSION}
-
-WORKDIR /workspace
-ENTRYPOINT ["pi-acp"]
-EOF
+  if [ ! -f "$containerfile" ]; then
+    echo "pi-acp-pod: $containerfile not found" >&2
+    exit 1
+  fi
 
   # stdout belongs to the ACP JSON-RPC channel, so build output goes to stderr.
-  podman build -t "$image" -f "$build_dir/Containerfile" "$build_dir" >&2
-
-  rm -rf "$build_dir"
-  trap - EXIT
+  podman build \
+    --build-arg "PI_VERSION=$PI_VERSION" \
+    --build-arg "PI_ACP_VERSION=$PI_ACP_VERSION" \
+    -t "$image" \
+    -f "$containerfile" \
+    "${containerfile%/*}" >&2
 }
 
 build_image

@@ -4,6 +4,7 @@ PKGLIST.native.arch
 PKGLIST.foreign.arch
 README.md
 init.sh
+podman
 .git
 .gitignore
 .build.yml
