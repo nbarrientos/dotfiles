@@ -1,0 +1,16 @@
+[Unit]
+Description=Podman bridge network for user containers
+
+[Network]
+NetworkName=app-bridge
+Driver=bridge
+InterfaceName=podman1
+Subnet=10.89.0.0/24
+Gateway=10.89.0.1
+IPAMDriver=host-local
+IPv6=false
+Internal=false
+DisableDNS=false
+
+[Install]
+WantedBy=default.target

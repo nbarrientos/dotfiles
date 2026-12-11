@@ -26,6 +26,7 @@ exec podman run --rm -i \
   --pids-limit=512 \
   --memory=4g \
   --cpus=4 \
+  --network app-bridge \
   "${podman_env_args[@]}" \
   -v "$target:$target" \
   -v "$HOME/.config/opencode:/root/.config/opencode" \
