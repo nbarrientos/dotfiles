@@ -72,7 +72,7 @@ exec podman run --rm -i \
   -v "$target:$target" \
   -v "$agent_dir:/root/.pi/agent" \
   -v "$HOME/.local/share/pi/pi-acp:/root/.pi/pi-acp" \
-  -v "$HOME/.gitconfig:/root/.gitconfig" \
+  -v "$HOME/.gitconfig:/root/.gitconfig:ro" \
   -w "$target" \
   "$image" \
   "$@"
