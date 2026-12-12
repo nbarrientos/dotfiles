@@ -85,15 +85,13 @@ exec podman run --rm -i \
   --pids-limit=512 \
   --memory=4g \
   --cpus=4 \
-  --read-only \
-  --tmpfs /tmp:rw,size=256m \
   --network app-bridge \
   --entrypoint pi-acp \
   "${podman_env_args[@]}" \
   -e PI_OFFLINE=1 \
   -e PI_SKIP_VERSION_CHECK=1 \
   -e PI_ACP_ENABLE_EMBEDDED_CONTEXT=true \
-  -v "$target:$target:rw" \
+  -v "$target:$target" \
   "${git_mount_args[@]}" \
   --mount type=tmpfs,destination=/root/.pi/agent,tmpfs-size=256m \
   -v "$agent_dir/settings.json:/root/.pi/agent/settings.json:ro" \
