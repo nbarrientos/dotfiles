@@ -99,6 +99,8 @@ done
 # into it. Only sessions/ persists to the host; trust.json and lock
 # files deliberately live in the ephemeral tmpfs.
 exec podman run --rm -i \
+  --name "pi-acp-$$" \
+  --label pi-acp \
   --cap-drop=ALL \
   --security-opt=no-new-privileges:true \
   --pids-limit=512 \
