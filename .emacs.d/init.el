@@ -908,7 +908,7 @@ It just guesses as the filename for the spec is rather arbitrary."
   (setq agent-shell-pi-environment
         (agent-shell-make-environment-variables
          "PI_VERSION"
-         "1.9.1"
+         "1.10.0"
          "PI_ACP_VERSION"
          "0.0.36"
          "PI_SUBAGENTS_VERSION"
