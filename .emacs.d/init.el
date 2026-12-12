@@ -902,6 +902,7 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-pi-acp-command
    (list (expand-file-name "~/bin/pi-acp-pod")))
   (agent-shell-show-cost-indicator t)
+  (agent-shell-show-welcome-message nil)
   :config
   (setq agent-shell-pi-environment
         (agent-shell-make-environment-variables
