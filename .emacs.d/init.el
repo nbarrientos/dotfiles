@@ -893,6 +893,7 @@ It just guesses as the filename for the spec is rather arbitrary."
   :ensure t
   :custom
   (agent-shell-transcript-file-path-function nil)
+  (agent-shell-context-sources nil)
   (agent-shell-anthropic-authentication
       (agent-shell-anthropic-make-authentication :login t))
   (agent-shell-preferred-agent-config '(preselect . pi))
