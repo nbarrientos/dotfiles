@@ -67,6 +67,14 @@ if [ -d "$target/.git" ]; then
   fi
 fi
 
+claude_mount_args=()
+claude_credentials="$HOME/.claude/.credentials.json"
+if [ -f "$claude_credentials" ]; then
+  claude_mount_args+=(-v "$(realpath "$claude_credentials"):/root/.claude/.credentials.json:ro")
+else
+  echo "pi-acp-pod: $claude_credentials not found, anthropic provider will have no key" >&2
+fi
+
 agent_dir="$HOME/.pi/agent"
 if [ ! -d "$agent_dir" ]; then
   echo "pi-acp-pod: $agent_dir not found (stow or symlink it first)" >&2
@@ -108,6 +116,7 @@ exec podman run --rm -i \
   -v "$agent_dir/sessions:/root/.pi/agent/sessions" \
   -v "$HOME/.local/share/pi/pi-acp:/root/.pi/pi-acp" \
   -v "$HOME/.gitconfig:/root/.gitconfig:ro" \
+  "${claude_mount_args[@]}" \
   -w "$target" \
   "$image" \
   "$@"

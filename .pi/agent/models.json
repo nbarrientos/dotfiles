@@ -1,6 +1,9 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
+    "anthropic": {
+      "apiKey": "!node -e 'process.stdout.write(JSON.parse(require(\"fs\").readFileSync(process.env.HOME+\"/.claude/.credentials.json\",\"utf8\")).claudeAiOauth.accessToken)'"
+    },
     "cern-aigw": {
       "name": "CERN AI Gateway",
       "baseUrl": "https://aigw.cern.ch/v1",
