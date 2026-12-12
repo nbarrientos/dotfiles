@@ -66,6 +66,7 @@ exec podman run --rm -i \
   --network app-bridge \
   --entrypoint pi-acp \
   "${podman_env_args[@]}" \
+  -e PI_OFFLINE=1 \
   -e PI_SKIP_VERSION_CHECK=1 \
   -e PI_ACP_ENABLE_EMBEDDED_CONTEXT=true \
   -v "$target:$target" \
