@@ -94,6 +94,11 @@ exec podman run --rm -i \
   -v "$target:$target" \
   "${git_mount_args[@]}" \
   --mount type=tmpfs,destination=/root/.pi/agent,tmpfs-size=256m \
+  --tmpfs /tmp:rw,size=512m \
+  --tmpfs /var/tmp:rw,size=128m \
+  --tmpfs /var/cache/apk:rw,size=128m \
+  --tmpfs /root/.npm:rw,size=512m \
+  --tmpfs /root/.cache:rw,size=256m \
   -v "$agent_dir/settings.json:/root/.pi/agent/settings.json:ro" \
   -v "$agent_dir/models.json:/root/.pi/agent/models.json:ro" \
   -v "$agent_dir/mcp.json:/root/.pi/agent/mcp.json:ro" \
