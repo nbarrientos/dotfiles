@@ -58,6 +58,7 @@ flycheck_*.el
 # End of https://www.toptal.com/developers/gitignore/api/emacs
 /.emacs.d/snippets/mu4e-compose-mode/
 
+.pi/agent/bin/
 .pi/agent/auth.json
 .pi/agent/mcp-auth.json
 .pi/agent/models-store.json
