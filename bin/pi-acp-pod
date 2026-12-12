@@ -5,6 +5,13 @@ set -euo pipefail
 : "${PI_ACP_VERSION:?PI_ACP_VERSION must be set}"
 
 target="$(realpath "${PWD}")"
+
+# Never mount the filesystem root or the whole home directory into
+# the container, however the shell happened to be invoked.
+if [ "$target" = "/" ] || [ "$target" = "$(realpath "$HOME")" ]; then
+  echo "pi-acp-pod: refusing to mount '$target' into the container" >&2
+  exit 1
+fi
 image="localhost/pi-acp:${PI_VERSION}-${PI_ACP_VERSION}"
 
 containerfile="$HOME/.dotfiles/podman/images/pi-acp/Containerfile"
