@@ -3,6 +3,7 @@
   "defaultProvider": "cern-aigw",
   "defaultModel": "glm-5.3-flash-int4",
   "defaultTools": ["read", "bash", "edit", "write", "grep", "find", "ls"],
+  "packages": ["/usr/local/lib/node_modules/pi-subagents"],
   "quietStartup": true,
   "enableAnalytics": false,
   "compaction": {
