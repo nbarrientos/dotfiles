@@ -84,6 +84,14 @@ agent_dir="$(realpath "$agent_dir")"
 
 mkdir -p "$agent_dir/sessions" "$HOME/.local/share/pi/pi-acp"
 
+agent_mount_args=()
+for f in settings.json models.json mcp.json AGENTS.md auth.json \
+         mcp-auth.json models-store.json extensions bin; do
+  if [ -e "$agent_dir/$f" ]; then
+    agent_mount_args+=(-v "$agent_dir/$f:/root/.pi/agent/$f:ro")
+  fi
+done
+
 # Pi needs a writable agent dir at startup (proper-lockfile creates
 # e.g. trust.json.lock there even for reads), hence the tmpfs agent
 # dir below with the real config and code bind-mounted read-only
@@ -104,15 +112,7 @@ exec podman run --rm -i \
   -v "$target:$target" \
   "${git_mount_args[@]}" \
   --mount type=tmpfs,destination=/root/.pi/agent,tmpfs-size=256m \
-  -v "$agent_dir/settings.json:/root/.pi/agent/settings.json:ro" \
-  -v "$agent_dir/models.json:/root/.pi/agent/models.json:ro" \
-  -v "$agent_dir/mcp.json:/root/.pi/agent/mcp.json:ro" \
-  -v "$agent_dir/AGENTS.md:/root/.pi/agent/AGENTS.md:ro" \
-  -v "$agent_dir/auth.json:/root/.pi/agent/auth.json:ro" \
-  -v "$agent_dir/mcp-auth.json:/root/.pi/agent/mcp-auth.json:ro" \
-  -v "$agent_dir/models-store.json:/root/.pi/agent/models-store.json:ro" \
-  -v "$agent_dir/extensions:/root/.pi/agent/extensions:ro" \
-  -v "$agent_dir/bin:/root/.pi/agent/bin:ro" \
+  "${agent_mount_args[@]}" \
   -v "$agent_dir/sessions:/root/.pi/agent/sessions" \
   -v "$HOME/.local/share/pi/pi-acp:/root/.pi/pi-acp" \
   -v "$HOME/.gitconfig:/root/.gitconfig:ro" \
