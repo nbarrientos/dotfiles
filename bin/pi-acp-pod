@@ -98,7 +98,7 @@ done
 # dir below with the real config and code bind-mounted read-only
 # into it. Only sessions/ persists to the host; trust.json and lock
 # files deliberately live in the ephemeral tmpfs.
-exec podman run --rm -i \
+exec podman run --rm -i --init \
   --name "pi-acp-$$" \
   --label pi-acp \
   --cap-drop=ALL \
