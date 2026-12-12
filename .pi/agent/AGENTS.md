@@ -1,6 +1,6 @@
 # Environment
 
-Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, ripgrep preinstalled — little else. Install more with `apk add --no-cache PACKAGE`; no `apt`.
+Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, jq, python3, ripgrep, curl, fd, yq, shellcheck, file, patch and GNU coreutils/findutils/grep/sed/gawk/diffutils preinstalled — little else. Install more with `apk add --no-cache PACKAGE`; no `apt`.
 
 - musl, not glibc: prebuilt glibc binaries (Node addons, Go/Rust tarballs) may not run.
 - Shell: bash (busybox ash also present).
