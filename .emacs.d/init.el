@@ -200,6 +200,7 @@
   :bind ((:map project-prefix-map
                ("<home>" . consult-project-buffer)
                ("<end>" . project-kill-buffers)
+               ("a" . agent-shell)
                ("b" . nil)
                ("C" . magit-clone)
                ("f" . project-find-file)
