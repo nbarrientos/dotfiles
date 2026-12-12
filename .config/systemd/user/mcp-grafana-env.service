@@ -1,0 +1,8 @@
+[Unit]
+Description=Populate Grafana MCP tokens from Secret Service (KeePassXC)
+After=dbus.socket
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'umask 077; secret-tool lookup host monit-grafana.cern.ch account sa/kafka/self > %t/mcp-grafana-kafka.token && chmod 644 %t/mcp-grafana-kafka.token'
+ExecStart=/bin/sh -c 'umask 077; secret-tool lookup host monit-grafana.cern.ch account sa/mig/self > %t/mcp-grafana-mig.token && chmod 644 %t/mcp-grafana-mig.token'

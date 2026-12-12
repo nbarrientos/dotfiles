@@ -911,11 +911,7 @@ It just guesses as the filename for the spec is rather arbitrary."
          "EMACS_AI_GW_TOKEN"
          (lambda () (auth-source-pick-first-password :host "aigw.cern.ch"))
          "OPENROUTER_API_KEY"
-         (lambda () (auth-source-pick-first-password :host "openrouter.ai"))
-         "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_KAFKA"
-         (lambda () (auth-source-pick-first-password :host "monit-grafana.cern.ch" :account "sa/kafka/self"))
-         "EMACS_GRAFANA_MCP_SERVICE_ACCOUNT_TOKEN_MIG"
-         (lambda () (auth-source-pick-first-password :host "monit-grafana.cern.ch" :account "sa/mig/self")))))
+         (lambda () (auth-source-pick-first-password :host "openrouter.ai")))))
 
 ;;;; Markup, scripting and conf
 (use-package json-mode

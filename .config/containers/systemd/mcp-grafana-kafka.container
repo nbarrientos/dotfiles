@@ -1,0 +1,22 @@
+[Unit]
+Description=Grafana MCP Container (Kafka)
+After=network-online.target mcp-grafana-env.service
+Wants=mcp-grafana-env.service
+
+[Container]
+ContainerName=systemd-mcp-grafana-kafka
+Environment=GRAFANA_URL=https://monit-grafana.cern.ch
+Environment=GRAFANA_ALLOW_URL_OVERRIDE=false
+Environment=GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE=/run/secrets/grafana_token
+Exec=-transport streamable-http -address 0.0.0.0:5555 --allowed-hosts systemd-mcp-grafana-kafka:5555
+Image=docker.io/grafana/mcp-grafana@sha256:5af02929876fa1d448de12fe222c43205acb5e3bb026fc08942a6225214a283a
+Mount=type=bind,source=/run/user/1000/mcp-grafana-kafka.token,target=/run/secrets/grafana_token,readonly
+Network=app-bridge
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+User=1000:1000
+
+[Service]
+Restart=always
+TimeoutStartSec=900
