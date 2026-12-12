@@ -46,6 +46,7 @@ fi
 env_vars=(
   EMACS_AI_GW_TOKEN
   OPENROUTER_API_KEY
+  LANG
 )
 
 podman_env_args=()
