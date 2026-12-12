@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${PI_VERSION:?PI_VERSION must be set}"
-: "${PI_ACP_VERSION:?PI_ACP_VERSION must be set}"
-: "${PI_SUBAGENTS_VERSION:?PI_SUBAGENTS_VERSION must be set}"
+# Overridable from the environment.
+: "${PI_VERSION:=1.10.0}"
+: "${PI_ACP_VERSION:=0.0.36}"
+: "${PI_SUBAGENTS_VERSION:=0.90.0}"
 
 target="$(realpath "${PWD}")"
 
