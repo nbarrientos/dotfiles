@@ -5,3 +5,7 @@ Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, jq, python3, ripg
 - musl, not glibc: prebuilt glibc binaries (Node addons, Go/Rust tarballs) may not run.
 - Shell: bash (busybox ash also present).
 - No build toolchain by default; `apk add build-base python3` if builds/node-gyp need them.
+
+# Code comments
+
+Comment only when strictly necessary; explain the why in the commit message instead.
