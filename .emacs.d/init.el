@@ -898,6 +898,7 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-anthropic-authentication
       (agent-shell-anthropic-make-authentication :login t))
   (agent-shell-preferred-agent-config 'pi)
+  (agent-shell-buffer-name-format 'default)
   (agent-shell-viewport-dismiss-on-send t)
   (agent-shell-pi-acp-command
    (list (expand-file-name "~/bin/pi-acp-pod")))
