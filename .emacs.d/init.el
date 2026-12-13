@@ -895,8 +895,6 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-transcript-file-path-function nil)
   (shell-maker-prompt-before-killing-buffer nil)
   (agent-shell-context-sources nil)
-  (agent-shell-anthropic-authentication
-      (agent-shell-anthropic-make-authentication :login t))
   (agent-shell-preferred-agent-config 'pi)
   (agent-shell-buffer-name-format 'default)
   (agent-shell-viewport-dismiss-on-send t)
