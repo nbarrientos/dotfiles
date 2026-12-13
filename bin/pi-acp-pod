@@ -70,11 +70,11 @@ if [ -d "$target/.git" ]; then
 fi
 
 claude_mount_args=()
-claude_credentials="$HOME/.claude/.credentials.json"
-if [ -f "$claude_credentials" ]; then
-  claude_mount_args+=(-v "$(realpath "$claude_credentials"):/root/.claude/.credentials.json:ro")
+claude_dir="$HOME/.claude"
+if [ -f "$claude_dir/.credentials.json" ]; then
+  claude_mount_args+=(-v "$(realpath "$claude_dir"):/root/.claude:ro")
 else
-  echo "pi-acp-pod: $claude_credentials not found, anthropic provider will have no key" >&2
+  echo "pi-acp-pod: $claude_dir/.credentials.json not found, anthropic provider will have no key" >&2
 fi
 
 agent_dir="$HOME/.pi/agent"
