@@ -15,7 +15,7 @@ Network=app-bridge
 ReadOnly=true
 DropCapability=ALL
 NoNewPrivileges=true
-User=1000:1000
+User=0:0
 
 [Service]
 Restart=always
