@@ -9,3 +9,9 @@ Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, jq, python3, ripg
 # Code comments
 
 Comment only when strictly necessary; explain the why in the commit message instead.
+
+# Communication
+
+- Keep replies concise; use plain, simple wording.
+- Always ask before major decisions.
+- Present options as a numbered list whenever possible.
