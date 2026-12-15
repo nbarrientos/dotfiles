@@ -10,6 +10,12 @@ Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, jq, python3, ripg
 
 Comment only when strictly necessary; explain the why in the commit message instead.
 
+# Subagents
+
+Delegate bulky read-only work (docs, large files, log/code exploration) to
+subagents. One narrow goal per child, minimum context in the prompt, short
+summary back.
+
 # Communication
 
 - Keep replies concise; use plain, simple wording.
