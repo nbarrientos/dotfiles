@@ -100,6 +100,12 @@ for f in settings.json models.json mcp.json AGENTS.md auth.json \
   fi
 done
 
+skills_mount_args=()
+skills_dir="$HOME/.agents/skills"
+if [ -d "$skills_dir" ]; then
+  skills_mount_args+=(-v "$(realpath "$skills_dir"):/root/.agents/skills:ro")
+fi
+
 # Pi needs a writable agent dir at startup (proper-lockfile creates
 # e.g. trust.json.lock there even for reads), hence the tmpfs agent
 # dir below with the real config and code bind-mounted read-only
@@ -128,6 +134,7 @@ exec podman run --rm -i --init \
   -v "$HOME/.gitconfig:/root/.gitconfig:ro" \
   -v /etc/localtime:/etc/localtime:ro \
   "${claude_mount_args[@]}" \
+  "${skills_mount_args[@]}" \
   -w "$target" \
   "$image" \
   "$@"
