@@ -6,6 +6,9 @@ set -euo pipefail
 : "${PI_ACP_VERSION:=0.0.36}"
 : "${PI_SUBAGENTS_VERSION:=0.90.0}"
 
+versions="${PI_VERSION}-${PI_ACP_VERSION}-${PI_SUBAGENTS_VERSION}"
+image="localhost/pi-acp:$(printf '%s' "$versions" | sha256sum | cut -c1-12)"
+
 target="$(realpath "${PWD}")"
 
 # Never mount the filesystem root or the whole home directory into
@@ -14,7 +17,6 @@ if [ "$target" = "/" ] || [ "$target" = "$(realpath "$HOME")" ]; then
   echo "pi-acp-pod: refusing to mount '$target' into the container" >&2
   exit 1
 fi
-image="localhost/pi-acp:${PI_VERSION}-${PI_ACP_VERSION}-${PI_SUBAGENTS_VERSION}"
 
 containerfile="$HOME/.dotfiles/podman/images/pi-acp/Containerfile"
 
@@ -33,6 +35,9 @@ build_image() {
     --build-arg "PI_VERSION=$PI_VERSION" \
     --build-arg "PI_ACP_VERSION=$PI_ACP_VERSION" \
     --build-arg "PI_SUBAGENTS_VERSION=$PI_SUBAGENTS_VERSION" \
+    --label "pi-version=$PI_VERSION" \
+    --label "pi-acp-version=$PI_ACP_VERSION" \
+    --label "pi-subagents-version=$PI_SUBAGENTS_VERSION" \
     -t "$image" \
     -f "$containerfile" \
     "${containerfile%/*}" >&2
