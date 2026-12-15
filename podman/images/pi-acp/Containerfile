@@ -3,10 +3,12 @@ FROM node:24-alpine
 ARG PI_VERSION
 ARG PI_ACP_VERSION
 ARG PI_SUBAGENTS_VERSION
+ARG PI_WEB_ACCESS_VERSION
 
 RUN test -n "${PI_VERSION}" || (echo "PI_VERSION build arg must be set" >&2; exit 1)
 RUN test -n "${PI_ACP_VERSION}" || (echo "PI_ACP_VERSION build arg must be set" >&2; exit 1)
 RUN test -n "${PI_SUBAGENTS_VERSION}" || (echo "PI_SUBAGENTS_VERSION build arg must be set" >&2; exit 1)
+RUN test -n "${PI_WEB_ACCESS_VERSION}" || (echo "PI_WEB_ACCESS_VERSION build arg must be set" >&2; exit 1)
 
 RUN apk add --no-cache \
   bash ca-certificates git jq python3 ripgrep \
@@ -16,7 +18,8 @@ RUN apk add --no-cache \
 RUN npm install -g --ignore-scripts \
   "@earendil-works/pi-coding-agent@${PI_VERSION}" \
   "pi-acp@${PI_ACP_VERSION}" \
-  "pi-subagents@${PI_SUBAGENTS_VERSION}"
+  "pi-subagents@${PI_SUBAGENTS_VERSION}" \
+  "pi-web-access@${PI_WEB_ACCESS_VERSION}"
 
 WORKDIR /workspace
 ENTRYPOINT ["pi-acp"]

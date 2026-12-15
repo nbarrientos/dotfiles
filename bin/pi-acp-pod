@@ -5,8 +5,9 @@ set -euo pipefail
 : "${PI_VERSION:=1.10.0}"
 : "${PI_ACP_VERSION:=0.0.36}"
 : "${PI_SUBAGENTS_VERSION:=0.90.0}"
+: "${PI_WEB_ACCESS_VERSION:=0.48.0}"
 
-versions="${PI_VERSION}-${PI_ACP_VERSION}-${PI_SUBAGENTS_VERSION}"
+versions="${PI_VERSION}-${PI_ACP_VERSION}-${PI_SUBAGENTS_VERSION}-${PI_WEB_ACCESS_VERSION}"
 image="localhost/pi-acp:$(printf '%s' "$versions" | sha256sum | cut -c1-12)"
 
 target="$(realpath "${PWD}")"
@@ -35,9 +36,11 @@ build_image() {
     --build-arg "PI_VERSION=$PI_VERSION" \
     --build-arg "PI_ACP_VERSION=$PI_ACP_VERSION" \
     --build-arg "PI_SUBAGENTS_VERSION=$PI_SUBAGENTS_VERSION" \
+    --build-arg "PI_WEB_ACCESS_VERSION=$PI_WEB_ACCESS_VERSION" \
     --label "pi-version=$PI_VERSION" \
     --label "pi-acp-version=$PI_ACP_VERSION" \
     --label "pi-subagents-version=$PI_SUBAGENTS_VERSION" \
+    --label "pi-web-access-version=$PI_WEB_ACCESS_VERSION" \
     -t "$image" \
     -f "$containerfile" \
     "${containerfile%/*}" >&2

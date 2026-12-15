@@ -8,6 +8,10 @@
     "monit-grafana-mig": {
       "url": "http://systemd-mcp-grafana-mig:5555/mcp",
       "exposure": "deferred"
+    },
+    "pi-web-access": {
+      "command": "pi-web-access-mcp",
+      "exposure": "deferred"
     }
   }
 }
