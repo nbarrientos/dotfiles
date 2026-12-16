@@ -1084,7 +1084,8 @@ kubectl_add_kubeconfig in ~/bin."
   :custom
   (docker-command "podman")
   (docker-compose-command "podman-compose")
-  (docker-container-tramp-method "podman"))
+  (docker-container-tramp-method "podman")
+  (docker-show-messages nil))
 
 ;;; Eshell
 (use-package eshell-bookmark
