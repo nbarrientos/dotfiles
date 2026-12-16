@@ -108,11 +108,15 @@ mkdir -p "$session_dir" "$HOME/.local/share/pi/pi-acp"
 
 agent_mount_args=()
 for f in settings.json models.json mcp.json AGENTS.md auth.json \
-         mcp-auth.json models-store.json extensions bin; do
+         mcp-auth.json extensions bin; do
   if [ -e "$agent_dir/$f" ]; then
     agent_mount_args+=(-v "$agent_dir/$f:/root/.pi/agent/$f:ro")
   fi
 done
+
+if [ -e "$agent_dir/models-store.json" ]; then
+  agent_mount_args+=(-v "$agent_dir/models-store.json:/root/.pi/agent/models-store.json")
+fi
 
 skills_mount_args=()
 skills_dir="$HOME/.agents/skills"
@@ -136,7 +140,6 @@ exec podman run --rm -i --init \
   --network app-bridge \
   --entrypoint pi-acp \
   "${podman_env_args[@]}" \
-  -e PI_OFFLINE=1 \
   -e PI_SKIP_VERSION_CHECK=1 \
   -e PI_ACP_ENABLE_EMBEDDED_CONTEXT=true \
   -v "$target:$target" \
