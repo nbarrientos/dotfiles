@@ -34,11 +34,15 @@
 ;;; Basic configuration of built-in features
 (setq-default
  auto-save-file-name-transforms '((".*" "~/.cache/emacs/auto-saves/" t))
+ auto-window-vscroll nil
  cursor-type 'hbar
  custom-file "/tmp/custom_emacs"
  custom-unlispify-tag-names nil
  enable-recursive-minibuffers t
+ fast-but-imprecise-scrolling t
  help-window-select t
+ hscroll-margin 2
+ hscroll-step 1
  indent-tabs-mode nil
  inhibit-startup-echo-area-message "nacho"
  inhibit-startup-message t
@@ -47,7 +51,8 @@
  native-comp-async-report-warnings-errors nil
  next-screen-context-lines 0
  ring-bell-function 'ignore
- scroll-conservatively 1
+ scroll-conservatively 101
+ scroll-preserve-screen-position t
  truncate-string-ellipsis "·"
  use-short-answers t
  vc-follow-symlinks t
