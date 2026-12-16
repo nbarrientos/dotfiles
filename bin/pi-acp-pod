@@ -98,6 +98,12 @@ session_slug="${target#/}"
 session_slug="--${session_slug//[\/\\:]/-}--"
 session_dir="$agent_dir/sessions/$session_slug"
 
+container_slug="$(basename "$target" | tr '[:upper:]' '[:lower:]' \
+  | sed -e 's/[^a-z0-9-]/-/g' -e 's/--*/-/g' -e 's/^-//')"
+container_slug="${container_slug:0:50}"
+container_slug="${container_slug%-}"
+container_name="pi-${container_slug:-project}-$$"
+
 mkdir -p "$session_dir" "$HOME/.local/share/pi/pi-acp"
 
 agent_mount_args=()
@@ -120,7 +126,7 @@ fi
 # into it. Only this project's sessions/ subdir persists to the host; trust.json and lock
 # files deliberately live in the ephemeral tmpfs.
 exec podman run --rm -i --init \
-  --name "pi-acp-$$" \
+  --name "$container_name" \
   --label pi-acp \
   --cap-drop=ALL \
   --security-opt=no-new-privileges:true \
