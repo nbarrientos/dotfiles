@@ -921,7 +921,8 @@ It just guesses as the filename for the spec is rather arbitrary."
                    (notifications-notify
                     :title (buffer-name shell-buffer)
                     :body "Ready for input"
-                    :urgency 'normal)))))
+                    :timeout 3000
+                    :urgency 'low)))))
   (setq agent-shell-pi-environment
         (agent-shell-make-environment-variables
          "EMACS_AI_GW_TOKEN"
