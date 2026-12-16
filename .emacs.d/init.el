@@ -908,7 +908,20 @@ It just guesses as the filename for the spec is rather arbitrary."
   (agent-shell-show-cost-indicator t)
   (agent-shell-show-welcome-message nil)
   (agent-shell-show-session-id t)
+  :hook
+  (agent-shell-mode . my/agent-shell-notify-on-turn-complete)
   :config
+  (defun my/agent-shell-notify-on-turn-complete ()
+    "Send a desktop notification when an agent-shell turn finishes."
+    (let ((shell-buffer (current-buffer)))
+      (agent-shell-subscribe-to
+       :shell-buffer shell-buffer
+       :event 'turn-complete
+       :on-event (lambda (_event)
+                   (notifications-notify
+                    :title (buffer-name shell-buffer)
+                    :body "Ready for input"
+                    :urgency 'normal)))))
   (setq agent-shell-pi-environment
         (agent-shell-make-environment-variables
          "EMACS_AI_GW_TOKEN"
