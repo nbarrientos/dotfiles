@@ -1078,6 +1078,14 @@ kubectl_add_kubeconfig in ~/bin."
 (use-package journalctl-mode
   :defer t)
 
+(use-package docker
+  :ensure t
+  :bind ("C-x p" . docker)
+  :custom
+  (docker-command "podman")
+  (docker-compose-command "podman-compose")
+  (docker-container-tramp-method "podman"))
+
 ;;; Eshell
 (use-package eshell-bookmark
   :after eshell
