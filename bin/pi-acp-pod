@@ -108,7 +108,7 @@ mkdir -p "$session_dir" "$HOME/.local/share/pi/pi-acp"
 
 agent_mount_args=()
 for f in settings.json models.json mcp.json AGENTS.md auth.json \
-         mcp-auth.json extensions bin; do
+         mcp-auth.json extensions bin trust.json; do
   if [ -e "$agent_dir/$f" ]; then
     agent_mount_args+=(-v "$agent_dir/$f:/root/.pi/agent/$f:ro")
   fi
