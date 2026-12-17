@@ -1,14 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/mcp.schema.json",
   "mcpServers": {
-    "monit-grafana-kafka": {
-      "url": "http://systemd-mcp-grafana-kafka:5555/mcp",
-      "exposure": "deferred"
-    },
-    "monit-grafana-mig": {
-      "url": "http://systemd-mcp-grafana-mig:5555/mcp",
-      "exposure": "deferred"
-    },
     "pi-web-access": {
       "command": "pi-web-access-mcp",
       "exposure": "deferred"
