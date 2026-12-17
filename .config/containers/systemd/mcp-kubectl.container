@@ -1,0 +1,21 @@
+[Unit]
+Description=kubectl MCP Container
+After=network-online.target
+
+[Container]
+ContainerName=systemd-mcp-kubectl
+Environment=KUBECONFIG=/home/mcp/.kube/config
+Exec=--transport http --host 0.0.0.0 --port 8000 --allow-unauthenticated --toolsets default,multicluster
+Image=docker.io/rohitghumare64/kubectl-mcp-server:2.0.0@sha256:f1f57aa5d4952f3c49e4d9bb8071a143d0812bdc8253922d51eeca8a2615ea29
+Mount=type=bind,source=%h/.kube/config,target=/home/mcp/.kube/config,readonly
+Network=app-bridge
+ReadOnly=true
+Tmpfs=/app
+Tmpfs=/home/mcp
+DropCapability=ALL
+NoNewPrivileges=true
+User=0:0
+
+[Service]
+Restart=always
+TimeoutStartSec=900
