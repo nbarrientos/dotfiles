@@ -114,9 +114,10 @@ for f in settings.json models.json mcp.json AGENTS.md auth.json \
   fi
 done
 
-if [ -e "$agent_dir/models-store.json" ]; then
-  agent_mount_args+=(-v "$agent_dir/models-store.json:/root/.pi/agent/models-store.json")
+if [ ! -e "$agent_dir/models-store.json" ]; then
+  : > "$agent_dir/models-store.json"
 fi
+agent_mount_args+=(-v "$agent_dir/models-store.json:/root/.pi/agent/models-store.json")
 
 skills_mount_args=()
 skills_dir="$HOME/.agents/skills"
