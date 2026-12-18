@@ -8,7 +8,7 @@ ContainerName=systemd-mcp-grafana-mig
 Environment=GRAFANA_URL=https://monit-grafana.cern.ch
 Environment=GRAFANA_ALLOW_URL_OVERRIDE=false
 Environment=GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE=/run/secrets/grafana_token
-Exec=-transport streamable-http -address 0.0.0.0:5555 --allowed-hosts systemd-mcp-grafana-mig:5555
+Exec=-transport streamable-http -address 0.0.0.0:5555 --allowed-hosts systemd-mcp-grafana-mig:5555 --enabled-tools search,datasource,incident,prometheus,alerting,dashboard,folder,oncall,asserts,pyroscope,navigation,annotations,rendering,dsquery,examples,snapshot,plugin,api,config,provisioning,docs,user,elasticsearch
 Image=docker.io/grafana/mcp-grafana:2.8.0
 Mount=type=bind,source=/run/user/1000/mcp-grafana-mig.token,target=/run/secrets/grafana_token,readonly
 Network=app-bridge
