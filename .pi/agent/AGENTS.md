@@ -19,5 +19,6 @@ summary back.
 # Communication
 
 - Keep replies concise; use plain, simple wording.
+- When pointing to code or snippets, always include `file:line` references (when available) so they are easy to open.
 - Always ask before major decisions.
 - Present options as a numbered list whenever possible.
