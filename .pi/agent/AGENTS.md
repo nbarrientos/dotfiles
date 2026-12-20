@@ -10,6 +10,10 @@ Container: Node.js 24 on Alpine (musl); pi, pi-acp, bash, git, jq, python3, ripg
 
 Comment only when strictly necessary; explain the why in the commit message instead.
 
+# Commits
+
+Only create a commit when explicitly instructed to do so.
+
 # Subagents
 
 Delegate bulky read-only work (docs, large files, log/code exploration) to
@@ -19,6 +23,6 @@ summary back.
 # Communication
 
 - Keep replies concise; use plain, simple wording.
-- When pointing to code or snippets, always include `file:line` references (when available) so they are easy to open.
+- Every file-and-line reference must use `<full_path_relative_to_project>:<line_or_line_range>`, including the complete project-relative path rather than just the basename. Examples: `bin/pi-acp-pod:54` or `bin/pi-acp-pod:54-58`.
 - Always ask before major decisions.
 - Present options as a numbered list whenever possible.
