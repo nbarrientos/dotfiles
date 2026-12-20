@@ -597,6 +597,8 @@ Show buffer previews if SHOW-PREVIEW is not nil."
   (("C-b" . embark-act)
    :map embark-symbol-map
    ("h" . helpful-symbol)
+   :map embark-identifier-map
+   ("g" . magit-show-commit)
    :map embark-file-map
    ("s" . sudo-edit-find-file)
    ("b" . browse-url))
