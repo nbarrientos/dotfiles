@@ -112,7 +112,7 @@ if [ ! -e "$pi_acp_session_map" ]; then
 fi
 
 agent_mount_args=()
-for f in settings.json models.json mcp.json AGENTS.md auth.json \
+for f in settings.json models.json mcp.json AGENTS.md \
          mcp-auth.json extensions bin; do
   if [ -e "$agent_dir/$f" ]; then
     agent_mount_args+=(-v "$agent_dir/$f:/root/.pi/agent/$f:ro")
