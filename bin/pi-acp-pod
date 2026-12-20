@@ -80,7 +80,7 @@ fi
 claude_mount_args=()
 claude_dir="$HOME/.claude"
 if [ -f "$claude_dir/.credentials.json" ]; then
-  claude_mount_args+=(-v "$(realpath "$claude_dir"):/root/.claude:ro")
+  claude_mount_args+=(-v "$(realpath "$claude_dir/.credentials.json"):/root/.claude/.credentials.json:ro")
 else
   echo "pi-acp-pod: $claude_dir/.credentials.json not found, anthropic provider will have no key" >&2
 fi
