@@ -104,7 +104,12 @@ container_slug="${container_slug:0:50}"
 container_slug="${container_slug%-}"
 container_name="pi-${container_slug:-project}-$$"
 
-mkdir -p "$session_dir" "$HOME/.local/share/pi/pi-acp"
+pi_acp_session_map="$HOME/.local/share/pi/pi-acp/by-project/$session_slug.json"
+
+mkdir -p "$session_dir" "$HOME/.local/share/pi/pi-acp/by-project"
+if [ ! -e "$pi_acp_session_map" ]; then
+  printf '{"version":1,"sessions":{}}' > "$pi_acp_session_map"
+fi
 
 agent_mount_args=()
 for f in settings.json models.json mcp.json AGENTS.md auth.json \
@@ -148,7 +153,7 @@ exec podman run --rm -i --init \
   --mount type=tmpfs,destination=/root/.pi/agent,tmpfs-size=256m \
   "${agent_mount_args[@]}" \
   -v "$session_dir:/root/.pi/agent/sessions/$session_slug" \
-  -v "$HOME/.local/share/pi/pi-acp:/root/.pi/pi-acp" \
+  -v "$pi_acp_session_map:/root/.pi/pi-acp/session-map.json" \
   -v "$HOME/.gitconfig:/root/.gitconfig:ro" \
   -v /etc/localtime:/etc/localtime:ro \
   "${claude_mount_args[@]}" \
