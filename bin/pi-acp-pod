@@ -113,11 +113,15 @@ fi
 
 agent_mount_args=()
 for f in settings.json models.json mcp.json AGENTS.md auth.json \
-         mcp-auth.json extensions bin trust.json; do
+         mcp-auth.json extensions bin; do
   if [ -e "$agent_dir/$f" ]; then
     agent_mount_args+=(-v "$agent_dir/$f:/root/.pi/agent/$f:ro")
   fi
 done
+
+if [ -f "$agent_dir/trust.json" ] && jq -e --arg target "$target" 'has($target)' "$agent_dir/trust.json" >/dev/null; then
+  agent_mount_args+=(-v "$agent_dir/trust.json:/root/.pi/agent/trust.json:ro")
+fi
 
 if [ ! -e "$agent_dir/models-store.json" ]; then
   : > "$agent_dir/models-store.json"
